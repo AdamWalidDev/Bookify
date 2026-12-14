@@ -1,13 +1,23 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
+import { Users } from 'lucide-react'
+import './Login.css'
 import { API_URL, setToken } from './api'
+
+const slides = [
+  { name: 'Nordic Boardroom', photo: 0, seats: 12 },
+  { name: 'Atelier Workshop Studio', photo: 1, seats: 20 },
+  { name: 'Podcast Studio', photo: 5, seats: 4 },
+]
 
 type LoginProps = {
   onLogin: () => void
 }
 
 function Login({ onLogin }: LoginProps) {
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('admin123')
+  const [slide, setSlide] = useState(0)
+  const featured = slides[slide]
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSlowWakeup, setIsSlowWakeup] = useState(false)
@@ -38,9 +48,7 @@ function Login({ onLogin }: LoginProps) {
 
       if (!response.ok) {
         throw new Error(
-          response.status === 401
-            ? 'Invalid username or password.'
-            : `Login failed (${response.status})`,
+          response.status === 401 ? 'Invalid username or password.' : `Login failed (${response.status})`,
         )
       }
 
@@ -63,59 +71,80 @@ function Login({ onLogin }: LoginProps) {
   }
 
   return (
-    <main className="login-page">
-      <form className="login-card" aria-labelledby="login-title" onSubmit={handleSubmit}>
-        <div className="login-card-intro">
-          <div className="brand">
-            <img className="brand-mark" src="/bookify-mark.png" alt="" aria-hidden="true" />
-            <span className="brand-title">Bookify</span>
-            <span className="brand-divider" aria-hidden="true">/</span>
-            <span className="brand-badge">Workspace</span>
-          </div>
+    <main className="entrance">
+      <div className="welcome-content">
+        <div className="brand">
+          <img src="/favicon.svg" alt="" />
+          Bookify
+        </div>
+        <form className="enter-panel" aria-labelledby="login-title" onSubmit={handleSubmit}>
+          <h1 id="login-title">Welcome back</h1>
+          <p>Sign in to manage your spaces and bookings.</p>
+          <div className="fields login-fields">
+            <label>
+              Username
+              <input
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                autoComplete="username"
+                placeholder="Enter username"
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                placeholder="Enter password"
+                required
+              />
+            </label>
 
-          <div className="login-card-header">
-            <h1 id="login-title">Sign in</h1>
-            <p className="login-subtitle">Enter your workspace credentials to continue.</p>
+            {isSlowWakeup && !error && (
+              <div className="feedback" role="status">
+                <span>The workspace is starting up. This can take about 30 seconds.</span>
+              </div>
+            )}
+
+            {error && (
+              <p className="feedback bad" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button type="submit" className="primary" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in...' : 'Sign in'}
+            </button>
+          </div>
+        </form>
+        <span className="entry-note">Bookify · Workspace</span>
+      </div>
+      <section className="cover" aria-label="Featured spaces">
+        <span key={slide} className={`photo pic-${featured.photo}`} aria-hidden="true" />
+        <div className="cover-info">
+          <div aria-live="polite">
+            <h2>{featured.name}</h2>
+            <p>
+              <Users />
+              {featured.seats} seats
+            </p>
+          </div>
+          <div id="entry-pager">
+            {slides.map(({ name }, index) => (
+              <button
+                key={name}
+                type="button"
+                aria-label={`Show ${name}`}
+                aria-pressed={slide === index}
+                onClick={() => setSlide(index)}
+              />
+            ))}
           </div>
         </div>
-
-        <div className="login-card-fields">
-          <label>
-            Username
-            <input
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              autoComplete="username"
-              placeholder="Enter username"
-              required
-            />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoComplete="current-password"
-              placeholder="Enter password"
-              required
-            />
-          </label>
-
-          {isSlowWakeup && !error && (
-            <div className="wakeup-notice" role="status">
-              <span className="status-dot dot-amber" aria-hidden="true" />
-              <span>The workspace is starting up. This can take about 30 seconds.</span>
-            </div>
-          )}
-
-          {error && <p className="form-message error-text" role="alert">{error}</p>}
-
-          <button type="submit" className="create-button login-submit-button" disabled={isSubmitting}>
-            {isSubmitting ? 'Signing in...' : 'Sign in'}
-          </button>
-        </div>
-      </form>
+      </section>
     </main>
   )
 }

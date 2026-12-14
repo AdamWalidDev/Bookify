@@ -1,0 +1,158 @@
+.entrance {
+  background: white;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  padding: 20px;
+}
+.welcome-content {
+  width: min(78%, 422px);
+  margin: 0 auto;
+  padding: 24px 0 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.welcome-content .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.enter-panel h1 {
+  font-size: clamp(2rem, 3vw, 2.95rem);
+}
+.enter-panel > p {
+  margin-top: 11px;
+  color: var(--dim);
+  font-size: 1.04rem;
+}
+.enter-panel .primary {
+  width: 100%;
+  height: 50px;
+  font-size: 1rem;
+}
+.entry-note {
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+  background: #254739;
+  container-type: size;
+}
+.cover .photo {
+  position: absolute;
+  inset: 0;
+  animation: arrive 0.3s ease-out;
+}
+.cover .photo:before {
+  width: max(100cqw, 150cqh);
+}
+.cover .pic-5:before {
+  width: max(100cqw, 199cqh);
+}
+.cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #071711ba, transparent 42%);
+  pointer-events: none;
+}
+.cover-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  color: white;
+  padding: clamp(24px, 3.8vw, 60px);
+}
+.cover-info h2 {
+  font-size: clamp(1.6rem, 2.35vw, 2.45rem);
+  letter-spacing: -0.04em;
+}
+.cover-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 1.02rem;
+}
+#entry-pager {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+#entry-pager button {
+  height: 40px;
+  width: 25px;
+}
+#entry-pager button:after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: #ffffff75;
+  border-radius: 10px;
+}
+#entry-pager button[aria-pressed='true']:after {
+  background: white;
+}
+@media (max-width: 800px) {
+  .entrance {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(210px, 32svh) 1fr;
+  }
+  .cover {
+    grid-row: 1;
+  }
+  .cover-info {
+    padding: 20px;
+  }
+  .welcome-content {
+    padding: 24px 0 10px;
+    width: min(92%, 460px);
+    gap: 26px;
+  }
+  .cover-info h2 {
+    font-size: 1.24rem;
+  }
+  .cover-info p {
+    font-size: 0.89rem;
+  }
+  #entry-pager button {
+    width: 19px;
+  }
+  .entry-note {
+    text-align: center;
+  }
+  .enter-panel > p {
+    font-size: 0.97rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover .photo {
+    animation: none;
+  }
+}
+
+.login-fields {
+  margin-top: 30px;
+}
+.login-fields .primary {
+  margin-top: 8px;
+}
+.login-fields .feedback {
+  margin: 0;
+}

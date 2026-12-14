@@ -9,12 +9,12 @@ for (const reducedMotion of [false, true]) {
     await page.getByLabel('Username').fill('e2e-admin')
     await page.getByLabel('Password', { exact: true }).fill('e2e-password')
     await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-    await expect(page.getByRole('table', { name: 'Resources list' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Find a space' })).toBeVisible()
     await page.getByRole('link', { name: 'Bookings', exact: true }).click()
-    await page.getByRole('button', { name: 'Add booking', exact: true }).click()
+    await page.getByRole('button', { name: 'New booking', exact: true }).click()
     const form = page.getByRole('form', { name: 'New reservation', exact: true })
 
-    for (const name of ['Customer', 'Resource']) {
+    for (const name of ['Customer', 'Space']) {
       const select = form.getByRole('combobox', { name, exact: true })
       const isOpen = () => select.evaluate((element) => element.matches(':open'))
       const arrowRotation = () => select.evaluate((element) => getComputedStyle(element, '::picker-icon').rotate)
@@ -62,7 +62,7 @@ for (const reducedMotion of [false, true]) {
       await expect.poll(isOpen).toBe(false)
 
       await select.click()
-      await page.getByRole('heading', { name: 'Bookings', exact: true }).click()
+      await page.getByRole('heading', { name: 'New booking', exact: true }).click()
       await expect.poll(isOpen).toBe(false)
       await expect.poll(arrowRotation).toBe('45deg')
     }

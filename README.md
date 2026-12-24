@@ -1,6 +1,6 @@
 # Bookify
 
-Bookify is a booking management app built with ASP.NET Core 9 and React.
+Bookify is a booking management app built with ASP.NET Core 10 and React.
 
 ## Current status
 
@@ -30,7 +30,7 @@ Bookify.Api/
 
 ## Requirements
 
-- .NET 9 SDK
+- .NET 10 SDK (LTS)
 - SQL Server LocalDB (used by the development connection string)
 - Node.js and npm
 
